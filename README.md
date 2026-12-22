@@ -1,47 +1,79 @@
 # Medicine Stock Check System
 
-## Project Description
-This project is a Medicine Stock Check System for a small pharmacy / clinic.
-It helps the pharmacist check medicines, know which ones are low in stock,
-which ones are near expiry, and which ones are OK.
-It prevents giving expired medicine to patients and prevents running out of medicine.
+## 1. Problem Analysis
+- Community Problem: Small pharmacies run out of medicine or sell expired medicine because they check stock by hand.
+- Who is affected: Patients, pharmacists, small clinics.
+- Why it exists: No simple system to track stock and expiry dates.
+- How solution helps: This system checks each medicine, warns if Low Stock or Near Expiry, and shows a summary.
 
-Test Example:
-- Paracetamol - 3 units, 10 days to expiry - Status: Low stock & Near Expiry
-- Vitamin C - 20 units, 100 days to expiry - Status: OK
+## 2. Algorithm
+1. START
+2. Display "Medicine Stock Check System"
+3. Ask how many medicines to check
+4. FOR each medicine DO:
+5. Call Function GetMedicineDetails()
+6. Call Function CheckStock()
+7. Call Function CheckExpiry()
+8. Display result
+9. END FOR
+10. Display summary
+11. END
 
-## Technologies Used
-- Flowgorithm - to draw the flowchart and run the program
-- Pseudocode - to write the logic in plain English
-- Flowchart - to show the steps
+## 3. Pseudocode
+START
+  Display "Medicine Stock Check System"
+  Input numberOfMedicines
+  lowCount = 0
+  expiryCount = 0
 
-## How It Works
-1. User enters number of medicines
-2. For each medicine, user enters Name, Units, Days to Expiry
-3. System checks:
-   - If Units < 5 = Low Stock
-   - If Days to Expiry < 14 = Near Expiry
-   - If both = Low Stock & Near Expiry
-   - If none = OK
-4. At the end, system shows summary
+  FOR i = 1 TO numberOfMedicines DO
+    Input medicineName, units, daysToExpiry
 
-## Developers
-- Mariama Wurie
+    IF units < 5 THEN
+      Display medicineName + " : LOW STOCK"
+      lowCount = lowCount + 1
+    ENDIF
 
-## Benefits to the Community
-- Helps pharmacies keep patients safe
-- Helps pharmacists know when to reorder medicine
-- Reduces waste from expired medicine
-- Saves time
+    IF daysToExpiry < 14 THEN
+      Display medicineName + " : NEAR EXPIRY"
+      expiryCount = expiryCount + 1
+    ENDIF
 
-## SDG Alignment
-This project supports SDG 3 - Good Health and Well-Being.
-By making sure medicines are safe and available, it helps people stay healthy.
+    IF units < 5 AND daysToExpiry < 14 THEN
+      Display medicineName + " : LOW STOCK & NEAR EXPIRY"
+    ELSE IF units >= 5 AND daysToExpiry >= 14 THEN
+      Display medicineName + " : OK"
+    ENDIF
+  END FOR
 
-## Screenshots
-- Flowchart screenshot
-- Program running screenshot
-- Pseudocode
+  Display "Summary: Low Stock = " + lowCount
+  Display "Summary: Near Expiry = " + expiryCount
+END
 
-## License
-This project is open source. Everybody is free to use it, learn from it, and improve it.
+## 4. Modular Design / Functions
+- Main Module: Controls the whole program
+- GetMedicineDetails(): Collects name, units, days
+- CheckStock(): Checks if units < 5
+- CheckExpiry(): Checks if days < 14
+- DisplaySummary(): Shows final counts
+
+## 5. Logical Design
+- Input: medicine name, units, days to expiry
+- Processing: Compare units and days with limits
+- Output: LOW STOCK, NEAR EXPIRY, OK, Summary
+- Decision: IF... ELSE
+- Repetition: FOR loop for many medicines
+- Modular: Functions above
+
+## 6. Sample Output
+- Paracetamol - 3 units, 10 days - LOW STOCK & NEAR EXPIRY
+- Vitamin C - 20 units, 100 days - OK
+
+## 7. Technologies
+- Flowgorithm, Pseudocode, Flowchart, GitHub
+
+## 8. SDG Alignment
+SDG 3 - Good Health and Well-Being
+
+## 9. License
+Open source - free to use and improve.
